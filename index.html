@@ -1,0 +1,1130 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For aainuu ✦ I'm Truly Sorry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           BASE RESET & TYPOGRAPHY
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background-color: #070917;
+            color: #ffffff;
+            user-select: none;
+        }
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* =========================================
+           PAGE TRANSITION SYSTEM
+           ========================================= */
+        .page {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.75s;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* Canvas layers */
+        .bg-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* =========================================
+           6 DISTINCT BACKGROUND THEMES
+           ========================================= */
+        /* Page 1: Deep Starry Night */
+        #page-1 {
+            background: radial-gradient(ellipse at bottom, #1b1e4b 0%, #090b1d 55%, #05060f 100%);
+        }
+        /* Page 2: Midnight Rainy Window */
+        #page-2 {
+            background: linear-gradient(160deg, #0f172a 0%, #1e293b 45%, #334155 100%);
+        }
+        /* Page 3: Warm Sunset & Drifting Clouds */
+        #page-3 {
+            background: linear-gradient(180deg, #3b1d5e 0%, #9d3b66 38%, #f07b6b 75%, #f9b17a 100%);
+        }
+        /* Page 4: Sakura Cherry Blossom Twilight */
+        #page-4 {
+            background: linear-gradient(145deg, #2d132c 0%, #5b2333 45%, #9a4c6e 100%);
+        }
+        /* Page 5: Golden Fireflies Forest */
+        #page-5 {
+            background: linear-gradient(170deg, #021a14 0%, #06382b 50%, #0d2b22 100%);
+        }
+        /* Page 6: Shimmering Aurora Borealis Finale */
+        #page-6 {
+            background: linear-gradient(-45deg, #0f766e, #4c1d95, #059669, #312e81);
+            background-size: 400% 400%;
+            animation: auroraShift 12s ease infinite;
+        }
+        @keyframes auroraShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Glowing Button Pulse */
+        .btn-glow {
+            animation: btnPulse 2.4s infinite ease-in-out;
+        }
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(244, 114, 182, 0.45); transform: scale(1); }
+            50% { box-shadow: 0 0 34px rgba(244, 114, 182, 0.85); transform: scale(1.03); }
+        }
+
+        /* =========================================
+           PAGE 2: INTERACTIVE WAX-SEAL ENVELOPE
+           ========================================= */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            max-width: 90vw;
+            height: 220px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover:not(.opened) {
+            transform: translateY(-6px);
+        }
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: #e2d5c3;
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #d4c3aa;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+        }
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #efe5d8 0%, #e4d5c2 100%);
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 12px;
+            z-index: 3;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 96px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: radial-gradient(circle at 30% 30%, #e11d48, #9f1239);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffe4e6;
+            font-size: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.4);
+            pointer-events: none;
+        }
+        .parchment-letter {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #fdf8f0 0%, #f5ead9 100%);
+            color: #3b2f2f;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.7s ease,
+                        margin-top 0.6s ease,
+                        padding 0.6s ease;
+            padding: 0 1.75rem;
+        }
+        .parchment-letter.revealed {
+            max-height: 460px;
+            opacity: 1;
+            margin-top: 1.5rem;
+            padding: 1.75rem;
+            overflow-y: auto;
+        }
+
+        /* =========================================
+           PAGE 3: DRIFTING CLOUDS & BALLOONS
+           ========================================= */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            filter: blur(8px);
+            pointer-events: none;
+            animation: driftCloud linear infinite;
+        }
+        @keyframes driftCloud {
+            from { transform: translateX(-25vw); }
+            to { transform: translateX(120vw); }
+        }
+        .balloon-bob {
+            animation: bob 3.2s ease-in-out infinite alternate;
+        }
+        @keyframes bob {
+            from { transform: translateY(0px) rotate(-2deg); }
+            to { transform: translateY(-14px) rotate(2deg); }
+        }
+        .balloon-shape {
+            width: 78px;
+            height: 94px;
+            border-radius: 50% 50% 48% 48%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: inset -10px -14px 20px rgba(0,0,0,0.22), inset 8px 10px 18px rgba(255,255,255,0.45), 0 14px 28px rgba(0,0,0,0.25);
+            transition: transform 0.25s ease, opacity 0.3s ease;
+        }
+        .balloon-shape:hover {
+            transform: scale(1.08);
+        }
+        .balloon-shape::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 10px solid inherit;
+        }
+        .balloon-string {
+            width: 1.5px;
+            height: 36px;
+            background: rgba(255,255,255,0.65);
+            margin: 6px auto 0;
+        }
+        .promise-card {
+            opacity: 0;
+            transform: scale(0.85) translateY(10px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        .promise-card.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* =========================================
+           PAGE 4: 3D FLIP CARDS
+           ========================================= */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.25rem;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* =========================================
+           PAGE 5: DIGITAL VOUCHER TICKETS
+           ========================================= */
+        .ticket {
+            position: relative;
+            border: 2px dashed rgba(251, 191, 36, 0.5);
+            background: rgba(6, 44, 34, 0.78);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .ticket:hover:not(.claimed) {
+            transform: translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.9);
+            box-shadow: 0 12px 30px rgba(251, 191, 36, 0.15);
+        }
+        .ticket::before,
+        .ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 22px;
+            height: 22px;
+            background: #04241c;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        .ticket::before { left: -12px; }
+        .ticket::after { right: -12px; }
+
+        .stamp-badge {
+            transform: rotate(-12deg) scale(1.6);
+            opacity: 0;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        .ticket.claimed .stamp-badge {
+            transform: rotate(-8deg) scale(1);
+            opacity: 1;
+        }
+        .ticket.claimed {
+            border-color: rgba(52, 211, 153, 0.8);
+            box-shadow: 0 0 25px rgba(52, 211, 153, 0.25);
+        }
+
+        /* Clean scrollbars */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Global Confetti Fireworks Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Persistent Controls: Progress Dots & Sound Toggle -->
+    <header class="fixed top-4 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 pointer-events-none">
+        <!-- Step Indicator -->
+        <div class="pointer-events-auto px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-xs font-medium text-white/90 tracking-wider">
+            <span id="step-num">1</span> / 6
+        </div>
+
+        <!-- Progress Dots -->
+        <div class="pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/35 backdrop-blur-md border border-white/15">
+            <button onclick="goToPage(1)" class="nav-dot w-2.5 h-2.5 rounded-full bg-white transition-all duration-300" aria-label="Page 1"></button>
+            <button onclick="goToPage(2)" class="nav-dot w-2 h-2 rounded-full bg-white/35 transition-all duration-300" aria-label="Page 2"></button>
+            <button onclick="goToPage(3)" class="nav-dot w-2 h-2 rounded-full bg-white/35 transition-all duration-300" aria-label="Page 3"></button>
+            <button onclick="goToPage(4)" class="nav-dot w-2 h-2 rounded-full bg-white/35 transition-all duration-300" aria-label="Page 4"></button>
+            <button onclick="goToPage(5)" class="nav-dot w-2 h-2 rounded-full bg-white/35 transition-all duration-300" aria-label="Page 5"></button>
+            <button onclick="goToPage(6)" class="nav-dot w-2 h-2 rounded-full bg-white/35 transition-all duration-300" aria-label="Page 6"></button>
+        </div>
+
+        <!-- Mute / Unmute Button -->
+        <button id="sound-btn" onclick="toggleSound()" class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-xs text-white/90 hover:bg-white/20 transition" title="Toggle Chimes">
+            <span id="sound-icon">🔇</span>
+            <span id="sound-text" class="hidden sm:inline">Muted</span>
+        </button>
+    </header>
+
+    <!-- =========================================================
+         PAGE 1: DEEP STARRY NIGHT
+         ========================================================= -->
+    <section id="page-1" class="page active">
+        <canvas id="stars-canvas" class="bg-canvas"></canvas>
+
+        <div class="relative z-10 max-w-xl w-full text-center px-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-300/35 text-indigo-200 text-xs sm:text-sm tracking-widest uppercase mb-6 shadow-[0_0_20px_rgba(129,140,248,0.3)]">
+                For aainuu ✦
+            </div>
+
+            <h1 class="font-serif-title text-5xl sm:text-6xl font-bold text-white leading-tight mb-5 drop-shadow-lg">
+                I messed up, <span class="font-script text-pink-300 block mt-1 text-6xl sm:text-7xl">aainuu.</span>
+            </h1>
+
+            <p class="text-indigo-100/85 text-sm sm:text-lg leading-relaxed max-w-md mx-auto mb-10">
+                Even through a screen, you mean the world to me. I made this little journey just to say I'm truly sorry.
+            </p>
+
+            <button onclick="startJourney()" class="btn-glow px-9 py-4 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-medium text-sm sm:text-base tracking-wide hover:brightness-110 active:scale-95 transition">
+                Start the surprise →
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: MIDNIGHT RAINY WINDOW (Interactive Envelope)
+         ========================================================= -->
+    <section id="page-2" class="page no-scrollbar">
+        <canvas id="rain-canvas" class="bg-canvas"></canvas>
+
+        <div class="relative z-10 max-w-xl w-full text-center my-auto py-12">
+            <p class="uppercase tracking-[0.22em] text-xs text-slate-300 mb-2">Read this when you're ready</p>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white mb-6">
+                A Letter Behind the Rain
+            </h2>
+
+            <!-- Sealed Wax-Seal Envelope -->
+            <div id="envelope" class="envelope-wrapper" onclick="openEnvelope()">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="wax-seal">♥</div>
+            </div>
+            <p id="envelope-hint" class="text-xs text-slate-300/80 mt-4 animate-pulse">Tap the wax seal to open</p>
+
+            <!-- Sliding Parchment Letter -->
+            <div id="letter" class="parchment-letter no-scrollbar text-left">
+                <h3 class="font-script text-3xl text-rose-700 mb-3">Dear aainuu,</h3>
+                <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-stone-700">
+                    <p>
+                        I hate how easily texting can distort tone and make simple things feel so heavy. When we're miles apart, overthinking hits harder—and I'm genuinely sorry for making you feel unheard or upset behind a screen.
+                    </p>
+                    <p>
+                        The hardest part of being long-distance right now is not being able to pull you into a tight hug and fix things in person.
+                    </p>
+                    <p>
+                        I promise to communicate better, explain my tone clearly, and never leave you guessing how much you mean to me. You deserve patience and warmth every single day.
+                    </p>
+                </div>
+                <p class="font-script text-2xl text-rose-800 text-right mt-4">— Always yours ♥</p>
+            </div>
+
+            <!-- Next Button (appears after envelope opens) -->
+            <div id="page2-actions" class="mt-6 opacity-0 pointer-events-none transition-all duration-500 flex items-center justify-center gap-4">
+                <button onclick="goToPage(1)" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm transition">
+                    ← Back
+                </button>
+                <button onclick="goToPage(3)" class="px-7 py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
+                    Next surprise →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: WARM SUNSET & DRIFTING CLOUDS (Balloon Garden)
+         ========================================================= -->
+    <section id="page-3" class="page no-scrollbar">
+        <!-- Soft CSS Drifting Clouds -->
+        <div class="cloud w-48 h-16 top-[12%]" style="animation-duration: 28s; animation-delay: -4s;"></div>
+        <div class="cloud w-64 h-20 top-[28%]" style="animation-duration: 36s; animation-delay: -15s;"></div>
+        <div class="cloud w-44 h-14 top-[68%]" style="animation-duration: 32s; animation-delay: -8s;"></div>
+
+        <div class="relative z-10 max-w-3xl w-full text-center my-auto py-12">
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white drop-shadow mb-2">
+                My Promises to You
+            </h2>
+            <p class="text-amber-50/90 text-sm sm:text-base mb-2">
+                Pop all 4 balloons (<span id="balloon-count" class="font-semibold">0</span>/4)
+            </p>
+            <p class="text-xs text-white/75 mb-8">Each balloon hides a promise I intend to keep.</p>
+
+            <!-- 4 Interactive Balloons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-4 items-start justify-items-center mb-8">
+                <!-- Balloon 1 -->
+                <div class="flex flex-col items-center w-full">
+                    <div class="balloon-item balloon-bob" onclick="popBalloon(0, this, event)">
+                        <div class="balloon-shape bg-gradient-to-br from-rose-400 to-red-600" style="border-bottom-color:#be123c;"></div>
+                        <div class="balloon-string"></div>
+                    </div>
+                    <div id="promise-0" class="promise-card glass rounded-2xl p-3 text-center w-full -mt-20">
+                        <span class="text-xl block mb-1">🌙</span>
+                        <p class="text-xs font-medium text-white leading-snug">Never going to sleep angry</p>
+                    </div>
+                </div>
+
+                <!-- Balloon 2 -->
+                <div class="flex flex-col items-center w-full">
+                    <div class="balloon-item balloon-bob" style="animation-delay: -0.8s;" onclick="popBalloon(1, this, event)">
+                        <div class="balloon-shape bg-gradient-to-br from-amber-300 to-orange-500" style="border-bottom-color:#ea580c;"></div>
+                        <div class="balloon-string"></div>
+                    </div>
+                    <div id="promise-1" class="promise-card glass rounded-2xl p-3 text-center w-full -mt-20">
+                        <span class="text-xl block mb-1">📞</span>
+                        <p class="text-xs font-medium text-white leading-snug">Always calling when text feels confusing</p>
+                    </div>
+                </div>
+
+                <!-- Balloon 3 -->
+                <div class="flex flex-col items-center w-full">
+                    <div class="balloon-item balloon-bob" style="animation-delay: -1.6s;" onclick="popBalloon(2, this, event)">
+                        <div class="balloon-shape bg-gradient-to-br from-fuchsia-400 to-purple-600" style="border-bottom-color:#7e22ce;"></div>
+                        <div class="balloon-string"></div>
+                    </div>
+                    <div id="promise-2" class="promise-card glass rounded-2xl p-3 text-center w-full -mt-20">
+                        <span class="text-xl block mb-1">💬</span>
+                        <p class="text-xs font-medium text-white leading-snug">Explaining my tone instead of shutting down</p>
+                    </div>
+                </div>
+
+                <!-- Balloon 4 -->
+                <div class="flex flex-col items-center w-full">
+                    <div class="balloon-item balloon-bob" style="animation-delay: -2.2s;" onclick="popBalloon(3, this, event)">
+                        <div class="balloon-shape bg-gradient-to-br from-pink-300 to-rose-500" style="border-bottom-color:#e11d48;"></div>
+                        <div class="balloon-string"></div>
+                    </div>
+                    <div id="promise-3" class="promise-card glass rounded-2xl p-3 text-center w-full -mt-20">
+                        <span class="text-xl block mb-1">🫂</span>
+                        <p class="text-xs font-medium text-white leading-snug">Counting down the days until I can hug you properly</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToPage(2)" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm transition">
+                    ← Back
+                </button>
+                <button id="page3-next" onclick="goToPage(4)" class="px-7 py-2.5 rounded-full bg-white/25 text-white/70 font-semibold text-sm transition">
+                    Continue →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: SAKURA CHERRY BLOSSOM TWILIGHT (3D Flip Cards)
+         ========================================================= -->
+    <section id="page-4" class="page no-scrollbar">
+        <canvas id="sakura-canvas" class="bg-canvas"></canvas>
+
+        <div class="relative z-10 max-w-4xl w-full text-center my-auto py-12">
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-pink-100 mb-2">
+                Three Little Truths
+            </h2>
+            <p class="text-pink-200/80 text-sm sm:text-base mb-8">
+                Tap each card to flip it around 🌸
+            </p>
+
+            <!-- 3 Side-by-Side 3D Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-face glass text-pink-100">
+                            <span class="text-4xl mb-3">🎧</span>
+                            <h3 class="font-serif-title text-xl font-bold">Your Voice</h3>
+                            <span class="text-xs text-pink-200/70 mt-2">Tap to flip</span>
+                        </div>
+                        <div class="flip-face flip-back bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-xl">
+                            <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                Hearing you laugh on call instantly fixes my worst days.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-face glass text-pink-100">
+                            <span class="text-4xl mb-3">💌</span>
+                            <h3 class="font-serif-title text-xl font-bold">Your Texts</h3>
+                            <span class="text-xs text-pink-200/70 mt-2">Tap to flip</span>
+                        </div>
+                        <div class="flip-face flip-back bg-gradient-to-br from-fuchsia-500 to-rose-500 text-white shadow-xl">
+                            <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                You're the only notification I ever actually look forward to.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-face glass text-pink-100">
+                            <span class="text-4xl mb-3">🌍</span>
+                            <h3 class="font-serif-title text-xl font-bold">The Distance</h3>
+                            <span class="text-xs text-pink-200/70 mt-2">Tap to flip</span>
+                        </div>
+                        <div class="flip-face flip-back bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-xl">
+                            <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                Miles are temporary. What I feel for you isn't going anywhere.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToPage(3)" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm transition">
+                    ← Back
+                </button>
+                <button onclick="goToPage(5)" class="px-7 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 text-rose-950 font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
+                    Next page →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: GOLDEN FIREFLIES FOREST (Digital Vouchers)
+         ========================================================= -->
+    <section id="page-5" class="page no-scrollbar">
+        <canvas id="fireflies-canvas" class="bg-canvas"></canvas>
+
+        <div class="relative z-10 max-w-2xl w-full text-center my-auto py-12">
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-200 mb-2">
+                Your Peace-Offering Vouchers
+            </h2>
+            <p class="text-emerald-100/80 text-sm sm:text-base mb-8">
+                Tap any ticket below to claim it ✨
+            </p>
+
+            <!-- 3 Digital Ticket Stubs -->
+            <div class="space-y-4 mb-9 text-left">
+                <!-- Voucher 1 -->
+                <div class="ticket p-5 flex items-center justify-between gap-4" onclick="claimVoucher(this)">
+                    <div class="pl-2">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl">🎬</span>
+                            <h3 class="font-serif-title text-lg font-bold text-amber-200">Online Movie Night</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-100/80">
+                            You pick the movie, zero complaints, full attention on watch party.
+                        </p>
+                    </div>
+                    <div class="stamp-badge shrink-0 px-3 py-1.5 rounded-md border-2 border-emerald-400 text-emerald-300 font-bold text-xs tracking-wider shadow-[0_0_12px_rgba(52,211,153,0.45)]">
+                        CLAIMED ✓
+                    </div>
+                </div>
+
+                <!-- Voucher 2 -->
+                <div class="ticket p-5 flex items-center justify-between gap-4" onclick="claimVoucher(this)">
+                    <div class="pl-2">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl">📞</span>
+                            <h3 class="font-serif-title text-lg font-bold text-amber-200">Instant Call Pass</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-100/80">
+                            Drop everything &amp; hop on a voice/video call whenever you miss me.
+                        </p>
+                    </div>
+                    <div class="stamp-badge shrink-0 px-3 py-1.5 rounded-md border-2 border-emerald-400 text-emerald-300 font-bold text-xs tracking-wider shadow-[0_0_12px_rgba(52,211,153,0.45)]">
+                        CLAIMED ✓
+                    </div>
+                </div>
+
+                <!-- Voucher 3 -->
+                <div class="ticket p-5 flex items-center justify-between gap-4" onclick="claimVoucher(this)">
+                    <div class="pl-2">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl">🫶</span>
+                            <h3 class="font-serif-title text-lg font-bold text-amber-200">No-Ego Sorry Card</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-100/80">
+                            Valid anytime I'm being stubborn—I listen first, no excuses.
+                        </p>
+                    </div>
+                    <div class="stamp-badge shrink-0 px-3 py-1.5 rounded-md border-2 border-emerald-400 text-emerald-300 font-bold text-xs tracking-wider shadow-[0_0_12px_rgba(52,211,153,0.45)]">
+                        CLAIMED ✓
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToPage(4)" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm transition">
+                    ← Back
+                </button>
+                <button onclick="goToPage(6)" class="px-7 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 text-emerald-950 font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
+                    One last question →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 6: SHIMMERING AURORA BOREALIS FINALE
+         ========================================================= -->
+    <section id="page-6" class="page">
+        <div class="relative z-10 max-w-lg w-full glass rounded-3xl p-8 sm:p-10 text-center">
+            <!-- Asking View -->
+            <div id="finale-ask">
+                <div class="text-5xl mb-4">🥺</div>
+                <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white leading-snug mb-8">
+                    Will you forgive your idiot, <span class="font-script text-teal-200 text-4xl sm:text-5xl">aainuu?</span>
+                </h2>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[60px]">
+                    <button onclick="sayYes()" class="btn-glow px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-pink-400 text-slate-950 font-semibold text-sm sm:text-base hover:scale-105 active:scale-95 transition z-20">
+                        Yes, I forgive you ♥
+                    </button>
+                    <button id="runaway-btn" onmouseover="moveRunaway()" ontouchstart="moveRunaway(event)" onclick="moveRunaway()" class="px-6 py-3 rounded-full bg-white/15 border border-white/25 text-white text-sm font-medium transition-all duration-300">
+                        Still a little mad
+                    </button>
+                </div>
+            </div>
+
+            <!-- Celebration View -->
+            <div id="finale-done" class="hidden">
+                <div class="text-6xl mb-4 animate-bounce">🎉♥🎉</div>
+                <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white mb-4">
+                    Thank you, <span class="font-script text-pink-200 text-4xl sm:text-5xl">aainuu!</span><br>
+                    I love you so much ♥
+                </h2>
+                <p class="text-teal-100/95 text-sm sm:text-base leading-relaxed mb-8 bg-white/10 rounded-2xl p-4 border border-white/15">
+                    Now go check your DMs—I owe you a proper voice note and all the attention tonight.
+                </p>
+                <button onclick="replayJourney()" class="px-7 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white text-sm font-medium transition">
+                    Replay from start ↺
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================
+           1. GLOBAL STATE & PAGE NAVIGATION
+           ========================================================= */
+        let currentPage = 1;
+        const totalPages = 6;
+        let poppedCount = 0;
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        function goToPage(num) {
+            if (num < 1 || num > totalPages) return;
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage = num;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+
+            // Update indicator & dots
+            document.getElementById('step-num').innerText = currentPage;
+            document.querySelectorAll('.nav-dot').forEach((dot, idx) => {
+                if (idx + 1 === currentPage) {
+                    dot.classList.add('w-2.5', 'h-2.5', 'bg-white');
+                    dot.classList.remove('w-2', 'h-2', 'bg-white/35');
+                } else {
+                    dot.classList.remove('w-2.5', 'h-2.5', 'bg-white');
+                    dot.classList.add('w-2', 'h-2', 'bg-white/35');
+                }
+            });
+
+            // Reset runaway button position if leaving/re-entering page 6
+            const rb = document.getElementById('runaway-btn');
+            if (rb && currentPage === 6) {
+                rb.style.position = '';
+                rb.style.left = '';
+                rb.style.top = '';
+            }
+
+            playChime(480 + currentPage * 55, 0.14);
+        }
+
+        function startJourney() {
+            if (!soundEnabled) toggleSound();
+            goToPage(2);
+        }
+
+        /* =========================================================
+           2. SOFT WEB AUDIO API CHIME SYNTHESIZER
+           ========================================================= */
+        function toggleSound() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').innerText = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-text').innerText = soundEnabled ? 'Sound On' : 'Muted';
+            if (soundEnabled) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                playChime(659.25, 0.16);
+            }
+        }
+
+        function playChime(freq = 523.25, duration = 0.22) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           3. PAGE INTERACTIONS
+           ========================================================= */
+        // Page 2: Open Wax-Seal Envelope
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            if (env.classList.contains('opened')) return;
+            env.classList.add('opened');
+            document.getElementById('envelope-hint').style.display = 'none';
+            playChime(587.33, 0.2);
+            setTimeout(() => playChime(783.99, 0.25), 140);
+            setTimeout(() => {
+                document.getElementById('letter').classList.add('revealed');
+                const actions = document.getElementById('page2-actions');
+                actions.classList.remove('opacity-0', 'pointer-events-none');
+            }, 350);
+        }
+
+        // Page 3: Pop Balloons
+        function popBalloon(index, el, evt) {
+            if (el.dataset.popped === 'true') return;
+            el.dataset.popped = 'true';
+            el.style.opacity = '0';
+            el.style.transform = 'scale(1.4)';
+            el.style.pointerEvents = 'none';
+
+            document.getElementById(`promise-${index}`).classList.add('show');
+            poppedCount++;
+            document.getElementById('balloon-count').innerText = poppedCount;
+
+            playChime(700 + index * 70, 0.16);
+            const rect = el.getBoundingClientRect();
+            const ox = evt && evt.clientX ? evt.clientX : rect.left + rect.width / 2;
+            const oy = evt && evt.clientY ? evt.clientY : rect.top + rect.height / 2;
+            burstConfetti(32, ox, oy);
+
+            if (poppedCount === 4) {
+                const nextBtn = document.getElementById('page3-next');
+                nextBtn.className = 'btn-glow px-7 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-rose-950 font-semibold text-sm shadow-xl hover:brightness-110 active:scale-95 transition';
+            }
+        }
+
+        // Page 4: Flip 3D Card
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            playChime(620, 0.12);
+        }
+
+        // Page 5: Claim Voucher
+        function claimVoucher(ticket) {
+            if (ticket.classList.contains('claimed')) return;
+            ticket.classList.add('claimed');
+            playChime(880, 0.22);
+            const rect = ticket.getBoundingClientRect();
+            burstConfetti(28, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+
+        // Page 6: Runaway "Still a little mad" button
+        function moveRunaway(e) {
+            if (e && e.type === 'touchstart') e.preventDefault();
+            const btn = document.getElementById('runaway-btn');
+            const pad = 24;
+            const maxX = window.innerWidth - btn.offsetWidth - pad;
+            const maxY = window.innerHeight - btn.offsetHeight - pad;
+            const randomX = Math.max(pad, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(pad, Math.floor(Math.random() * maxY));
+            btn.style.position = 'fixed';
+            btn.style.left = `${randomX}px`;
+            btn.style.top = `${randomY}px`;
+            btn.style.zIndex = '40';
+            playChime(390, 0.08);
+        }
+
+        // Page 6: Finale "Yes, I forgive you ♥"
+        function sayYes() {
+            document.getElementById('finale-ask').classList.add('hidden');
+            document.getElementById('finale-done').classList.remove('hidden');
+            const rb = document.getElementById('runaway-btn');
+            if (rb) rb.style.display = 'none';
+
+            playChime(523.25, 0.2);
+            setTimeout(() => playChime(659.25, 0.22), 140);
+            setTimeout(() => playChime(783.99, 0.35), 280);
+            setTimeout(() => playChime(1046.5, 0.4), 440);
+
+            burstConfetti(140, window.innerWidth * 0.5, window.innerHeight * 0.5);
+            setTimeout(() => burstConfetti(100, window.innerWidth * 0.2, window.innerHeight * 0.35), 350);
+            setTimeout(() => burstConfetti(100, window.innerWidth * 0.8, window.innerHeight * 0.35), 650);
+            setTimeout(() => burstConfetti(110, window.innerWidth * 0.5, window.innerHeight * 0.25), 950);
+        }
+
+        function replayJourney() {
+            document.getElementById('finale-done').classList.add('hidden');
+            document.getElementById('finale-ask').classList.remove('hidden');
+            const rb = document.getElementById('runaway-btn');
+            if (rb) {
+                rb.style.display = '';
+                rb.style.position = '';
+                rb.style.left = '';
+                rb.style.top = '';
+            }
+            goToPage(1);
+        }
+
+        /* =========================================================
+           4. PERFORMANCE-OPTIMIZED CANVAS ANIMATIONS
+           (Only the active page's Canvas renders!)
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        const canvasIds = ['stars-canvas', 'rain-canvas', 'sakura-canvas', 'fireflies-canvas'];
+
+        function resizeCanvases() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            canvasIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.width = w; el.height = h; }
+            });
+            confettiCanvas.width = w;
+            confettiCanvas.height = h;
+        }
+        window.addEventListener('resize', resizeCanvases);
+
+        // Starry Night data
+        const stars = Array.from({ length: 95 }, () => ({
+            x: Math.random(), y: Math.random(),
+            r: Math.random() * 1.8 + 0.4,
+            a: Math.random(), speed: Math.random() * 0.02 + 0.008
+        }));
+        const shootingStars = [];
+
+        // Rain data
+        const raindrops = Array.from({ length: 85 }, () => ({
+            x: Math.random(), y: Math.random(),
+            len: Math.random() * 20 + 14,
+            speed: Math.random() * 0.014 + 0.009
+        }));
+
+        // Sakura data
+        const petals = Array.from({ length: 34 }, () => ({
+            x: Math.random(), y: Math.random(),
+            r: Math.random() * 6 + 4,
+            vy: Math.random() * 0.002 + 0.001,
+            vx: (Math.random() - 0.3) * 0.0016,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.04
+        }));
+
+        // Fireflies data
+        const fireflies = Array.from({ length: 32 }, () => ({
+            x: Math.random(), y: Math.random(),
+            r: Math.random() * 2.4 + 1.5,
+            vx: (Math.random() - 0.5) * 0.0007,
+            vy: (Math.random() - 0.5) * 0.0007,
+            a: Math.random(), va: Math.random() * 0.025 + 0.01
+        }));
+
+        // Confetti particles
+        let confetti = [];
+        function burstConfetti(count, ox, oy) {
+            const palette = ['#fb7185', '#fbbf24', '#34d399', '#60a5fa', '#c084fc', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                confetti.push({
+                    x: ox, y: oy,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.72) * 16,
+                    size: Math.random() * 8 + 4,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    rot: Math.random() * 360,
+                    vr: (Math.random() - 0.5) * 12,
+                    life: 1
+                });
+            }
+        }
+
+        function animate() {
+            // Render active background Canvas only
+            if (currentPage === 1) {
+                const c = document.getElementById('stars-canvas');
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                stars.forEach(s => {
+                    s.a += s.speed;
+                    ctx.fillStyle = `rgba(255,255,255,${0.2 + 0.8 * Math.abs(Math.sin(s.a))})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * c.width, s.y * c.height, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                if (Math.random() < 0.018) {
+                    shootingStars.push({ x: Math.random() * c.width, y: Math.random() * c.height * 0.45, len: 95, speed: 13, life: 1 });
+                }
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const sh = shootingStars[i];
+                    sh.x -= sh.speed; sh.y += sh.speed * 0.6; sh.life -= 0.025;
+                    const g = ctx.createLinearGradient(sh.x, sh.y, sh.x + sh.len, sh.y - sh.len * 0.6);
+                    g.addColorStop(0, `rgba(255,255,255,${Math.max(sh.life, 0)})`);
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.strokeStyle = g;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(sh.x, sh.y);
+                    ctx.lineTo(sh.x + sh.len, sh.y - sh.len * 0.6);
+                    ctx.stroke();
+                    if (sh.life <= 0) shootingStars.splice(i, 1);
+                }
+            } else if (currentPage === 2) {
+                const c = document.getElementById('rain-canvas');
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                ctx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
+                ctx.lineWidth = 1.4;
+                raindrops.forEach(d => {
+                    d.y += d.speed;
+                    d.x -= d.speed * 0.14;
+                    if (d.y > 1.05 || d.x < -0.05) { d.y = -0.05; d.x = Math.random() * 1.15; }
+                    const px = d.x * c.width, py = d.y * c.height;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(px - 3, py + d.len);
+                    ctx.stroke();
+                });
+            } else if (currentPage === 4) {
+                const c = document.getElementById('sakura-canvas');
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                petals.forEach(p => {
+                    p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+                    if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+                    if (p.x > 1.05) p.x = -0.05;
+                    if (p.x < -0.05) p.x = 1.05;
+                    ctx.save();
+                    ctx.translate(p.x * c.width, p.y * c.height);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = 'rgba(249, 168, 212, 0.8)';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            } else if (currentPage === 5) {
+                const c = document.getElementById('fireflies-canvas');
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                fireflies.forEach(f => {
+                    f.x += f.vx; f.y += f.vy; f.a += f.va;
+                    if (f.x < 0 || f.x > 1) f.vx *= -1;
+                    if (f.y < 0 || f.y > 1) f.vy *= -1;
+                    const alpha = 0.25 + 0.75 * Math.abs(Math.sin(f.a));
+                    ctx.save();
+                    ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+                    ctx.shadowColor = '#facc15';
+                    ctx.shadowBlur = 14;
+                    ctx.beginPath();
+                    ctx.arc(f.x * c.width, f.y * c.height, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            }
+
+            // Render Confetti Overlay if any exist
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const p = confetti[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.34;
+                p.rot += p.vr;
+                p.life -= 0.012;
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.globalAlpha = Math.max(p.life, 0);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                cCtx.restore();
+                if (p.life <= 0) confetti.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            resizeCanvases();
+            animate();
+        };
+    </script>
+</body>
+</html>
+```
